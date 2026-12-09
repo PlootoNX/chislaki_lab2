@@ -1,0 +1,99 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{russian}
+\setmainfont{NotoSansSC-Regular.ttf}[
+  Path=/Users/plutone/Desktop/number_methods/lab2/report_latex/fonts/,
+  BoldFont=NotoSansSC-Bold.ttf
+]
+\setsansfont{NotoSansSC-Regular.ttf}[
+  Path=/Users/plutone/Desktop/number_methods/lab2/report_latex/fonts/,
+  BoldFont=NotoSansSC-Bold.ttf
+]
+\setmonofont{NotoSansSC-Regular.ttf}[
+  Path=/Users/plutone/Desktop/number_methods/lab2/report_latex/fonts/,
+  BoldFont=NotoSansSC-Bold.ttf
+]
+
+\usepackage{geometry}
+\geometry{top=2cm,bottom=2cm,left=2.2cm,right=2.2cm}
+\usepackage{graphicx}
+\graphicspath{{../plots/}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!45!black,
+  citecolor=darkgray,
+  urlcolor=blue!60!black,
+  bookmarks=true,
+  bookmarksnumbered=true,
+  unicode=true
+]{hyperref}
+\hypersetup{
+  pdftitle={Лабораторная работа 2. Поиск минимума без производной},
+  pdfauthor={Отчёт по численным методам},
+  pdfsubject={Методы одномерной минимизации без производной}
+}
+
+\definecolor{Navy}{RGB}{23,54,93}
+\titleformat{\section}{\Large\bfseries\color{Navy}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{Navy!85!black}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.2em}{0.65em}
+\titlespacing*{\subsection}{0pt}{0.9em}{0.45em}
+\captionsetup{font=small,labelfont=bf,justification=centering}
+\setlist[itemize]{itemsep=0.25em,leftmargin=1.5em}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0.2em}
+\linespread{1.06}
+\emergencystretch=2em
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Лабораторная работа 2}
+\fancyhead[R]{\small Поиск минимума без производной}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\input{links.tex}
+
+\begin{document}
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \vspace*{3.2cm}
+  \begin{center}
+    {\color{Navy}\rule{0.82\textwidth}{1.2pt}}\\[1.6cm]
+    {\Huge\bfseries\color{Navy} ЛАБОРАТОРНАЯ РАБОТА 2\\[0.8cm]}
+    {\LARGE В поисках минимума: кто ищет, тот всегда найдет\\[0.7cm]}
+    {\Large Поиск минимума без производной\\[2.2cm]}
+    {\large Равномерный сеточный поиск\\
+    Дихотомия \textbullet\ Золотое сечение \textbullet\ Фибоначчи\\
+    Метод Брента\\[2.2cm]}
+    {\large Полный отчёт с аналитическими выводами,\\
+    численными экспериментами и графиками\\[1.6cm]}
+    {\color{Navy}\rule{0.82\textwidth}{1.2pt}}
+  \end{center}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\input{sections/01_intro_task1.tex}
+\input{sections/02_tasks2_3.tex}
+\input{sections/03_task4.tex}
+\input{sections/04_tasks5_7.tex}
+\input{sections/05_conclusion.tex}
+
+\end{document}
